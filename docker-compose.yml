@@ -1,0 +1,16 @@
+services:
+  migrator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: to_gis_registry
+    restart: no
+    volumes:
+      - ./resources/orgs.yml:/resources/orgs.yml:ro
+      - ./logs:/logs
+
+    environment:
+      - username=kiortir
+      - password=kiortir
+      # Надо указывать со слэш на конце, например https://stage-vis.aniklab.com/
+      - base_url=https://dev-vis.aniklab.com/
